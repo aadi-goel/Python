@@ -24,4 +24,5 @@ conflicts, not additional findings in this file.
 - `uvx ruff check digital_image_processing/morphological_operations/dilation_operation.py` — passed.
 - `uvx ruff check --select ALL digital_image_processing/morphological_operations/dilation_operation.py` — only CPY001 remains.
 - `uv run pytest digital_image_processing/morphological_operations/dilation_operation.py` — 3 collected doctest docstrings passed, covering 10 examples.
-- Runtime used by `uv run`: Python 3.15.2. Python 3.12 was not available in this environment.
+- `uv run --no-project --python 3.12 --with pytest --with numpy --with pillow pytest digital_image_processing/morphological_operations/dilation_operation.py` — 3 passed under Python 3.12.16 with NumPy and Pillow. `--no-project` was needed because the repository declares `requires-python = ">=3.15"`.
+- `uv run python -m doctest -v digital_image_processing/morphological_operations/dilation_operation.py` — all 10 examples passed under Python 3.15.2.
